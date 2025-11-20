@@ -17,7 +17,7 @@ class Administrateur : public Utilisateur
         ~Administrateur();
 
         // Autres methodes
-        std::string getTypeString();
+        std::string getTypeString() override;
 
         // Attributs
     private:

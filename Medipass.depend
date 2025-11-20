@@ -7,7 +7,7 @@
 	"Utilisateur.h"
 	<string>
 
-1763556680 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\utilisateur.h
+1763621587 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\utilisateur.h
 	<string>
 
 1763562055 source:c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\corps\core\administrateur.cpp
@@ -15,7 +15,7 @@
 	"Administrateur.h"
 	<string>
 
-1763559929 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\administrateur.h
+1763621564 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\administrateur.h
 	<string>
 	<Utilisateur.h>
 
@@ -42,7 +42,7 @@
 	"ProfessionnelSante.h"
 	<string>
 
-1763562055 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\professionnelsante.h
+1763621564 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\professionnelsante.h
 	<Utilisateur.h>
 	<string>
 
@@ -78,4 +78,15 @@
 1763593461 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\headers\core\patient.h
 	<string>
 	"DossierMedical.h"
+
+1763647760 source:c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\src\database.cpp
+	"Database.h"
+
+1763647199 c:\users\hp\documents\ifri ifri 2\jeu_de_données\c++\soins\medipass\include\database.h
+	<vector>
+	"Utilisateur.h"
+	"Patient.h"
+	"Consultation.h"
+	"Antecedent.h"
+	"Logger.h"
 

@@ -17,7 +17,7 @@ class ProfessionnelSante : public Utilisateur
         ~ProfessionnelSante();
 
         // Accesseurs
-        std::string getTypeString();
+        std::string getTypeString() override;
         std::string get_specialite() const;
         std::string get_service() const;
 

@@ -23,3 +23,8 @@ Utilisateur::Utilisateur(const Utilisateur& other)
 {
     //copy ctor
 }
+
+string Utilisateur::get_login() const
+{
+    return login;
+}

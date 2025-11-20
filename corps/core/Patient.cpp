@@ -22,3 +22,13 @@ Patient::~Patient()
 {
     //dtor
 }
+
+string Patient::get_id() const
+{
+    return id;
+}
+
+string Patient::get_nom_complet() const
+{
+    return nom + " " + prenom;
+}

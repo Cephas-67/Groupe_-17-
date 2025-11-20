@@ -16,12 +16,14 @@ class Utilisateur
         ~Utilisateur();
 
         // Accesseurs
-        std::string get_login() const;
-        std::string get_nom_complet() const;
-        Role get_role() const;
         std::string get_id() const;
         std::string get_nom() const;
         std::string get_prenom() const;
+        std::string get_nom_complet() const;
+        std::string get_login() const;
+        std::string get_motDePasse() const;
+        Role get_role() const;
+
 
         // mutateurs
         void set_id (std::string i);
@@ -33,6 +35,7 @@ class Utilisateur
 
         // autres méthodes
         bool verifierMotDePasse(std::string mdp);
+        virtual std::string getTypeString() = 0;
 
         // attributs
     protected:
