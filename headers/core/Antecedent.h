@@ -1,39 +1,49 @@
 #ifndef ANTECEDENT_H
 #define ANTECEDENT_H
 
+#include <string>
+#include "Outils.h"
+
 
 class Antecedent
 {
     public:
-        // Constructeurs
-        Antecedent();
-        Antecedent(const Antecedent &other);
-        Antecedent(std::string t, std::string d, std::string g);
 
-        // Destructeurs
+        Antecedent();
+
+        Antecedent(const Antecedent& other);
+
+        Antecedent(std::string type, std::string description, int gravite = 1);
+
+
         ~Antecedent();
 
-        // Accesseurs
+
+        std::string get_id() const;
         std::string get_type() const;
         std::string get_date() const;
         std::string get_description() const;
-        std::string get_gravite() const;
+        int         get_gravite() const;
+        std::string get_graviteLibelle() const;
 
-        // Mutateurs
-        void set_type(std::string val);
-        void set_date(std::string val);
-        void set_description(std::string val);
-        void set_gravite(std::string val);
 
-        // Autres méthodes
-        void afficher();
+        void set_type(const std::string& val);
+        void set_description(const std::string& val);
+        void set_gravite(int val);
 
-    // Attributs
+
+        void afficher() const;
+
+        static std::string genererId();
+
     private:
-        std::string type;
-        std::string date;
-        std::string description;
-        std::string gravite;
+        static int compteurId;
+
+        std::string id;           // ANT-00001, ANT-00002…
+        std::string type;         // ex: "Allergie", "Chirurgie", "Pathologie chronique", "Traitement en cours"
+        std::string date;         // format "AAAA-MM-JJ"
+        std::string description;  // texte libre détaillé
+        int         gravite;      // 1 = Légère, 2 = Modérée, 3 = Sévère, 4 = Critique
 };
 
 #endif // ANTECEDENT_H

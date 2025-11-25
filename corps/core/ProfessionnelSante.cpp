@@ -1,32 +1,34 @@
-#include <iostream>
 #include "ProfessionnelSante.h"
-#include <string>
 
-using namespace std;
 
-ProfessionnelSante::ProfessionnelSante()
-{
-    //ctor
-}
+ProfessionnelSante::ProfessionnelSante() : Utilisateur(), specialite(""), service("") {}
 
 ProfessionnelSante::ProfessionnelSante(const ProfessionnelSante& other)
-{
-    //copy ctor
+    : Utilisateur(other), specialite(other.specialite), service(other.service) {}
+
+ProfessionnelSante::ProfessionnelSante(std::string n, std::string p, std::string l, std::string mdp, std::string spec, std::string serv)
+    : Utilisateur(n, p, l, mdp, PROFESSIONNEL), specialite(spec), service(serv) {}
+
+ProfessionnelSante::~ProfessionnelSante() {}
+
+
+std::string ProfessionnelSante::getTypeString() {
+    return "Professionnel de Sante";
 }
 
-ProfessionnelSante::ProfessionnelSante(string i, string n, string p, string l, string mdp, string spec, string serv)
-    : Utilisateur(i, n, p, l, mdp, Role::PROFESSIONNEL), specialite(spec), service(serv)
-{
-    //ctor
+std::string ProfessionnelSante::get_specialite() const {
+    return specialite;
 }
 
-ProfessionnelSante::~ProfessionnelSante()
-{
-    //dtor
+std::string ProfessionnelSante::get_service() const {
+    return service;
 }
 
 
-string ProfessionnelSante::getTypeString()
-{
-    return "Professionnel de Santé (" + specialite + ")";
+void ProfessionnelSante::set_specialite(std::string val) {
+    specialite = val;
+}
+
+void ProfessionnelSante::set_service(std::string val) {
+    service = val;
 }

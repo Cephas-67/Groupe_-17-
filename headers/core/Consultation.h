@@ -1,19 +1,28 @@
 #ifndef CONSULTATION_H
 #define CONSULTATION_H
 
+#include <vector>
+#include <string>
+#include <map>
+#include "Outils.h"
+
 
 class Consultation
 {
     public:
-        // Constructeurs
-        Consultation();
-        Consultation(const Consultation& other);
-        Consultation(std::string id, std::string pId, std::string profId, std::string profNom, std::string m, std::string obs);
 
-        // Destructeurs
+        Consultation();
+
+        Consultation(const Consultation& other);
+
+
+        Consultation(std::string pId, std::string profId, std::string profNom,
+                    std::string m, std::string obs);
+
+
         ~Consultation();
 
-        // Accesseurs
+
         std::string get_consultationId() const;
         std::string get_date() const;
         std::string get_idPatient() const;
@@ -22,7 +31,7 @@ class Consultation
         std::string get_motif() const;
         std::string get_observations() const;
 
-        // Mutateurs
+
         void set_consultationId(std::string val);
         void set_date(std::string val);
         void set_idPatient(std::string val);
@@ -31,10 +40,12 @@ class Consultation
         void set_motif(std::string val);
         void set_observations(std::string val);
 
-        // Autres methodes
-        void afficher_details();
 
-    // Attributs
+        void afficher_details() const;
+
+        static std::string genererId(const std::string& idPatient);
+
+
     private:
         std::string consultationId;
         std::string date;
@@ -43,6 +54,8 @@ class Consultation
         std::string nomProfessionnel;
         std::string motif;
         std::string observations;
+        static int compteurParPatient;
+        static std::map<std::string, int> compteursPatients;
 };
 
 #endif // CONSULTATION_H

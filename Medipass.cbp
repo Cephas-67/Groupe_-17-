@@ -16,6 +16,8 @@
 					<Add directory="headers/core" />
 					<Add directory="headers/utils" />
 					<Add directory="include" />
+					<Add directory="headers/managers" />
+					<Add directory="headers/ui" />
 				</Compiler>
 			</Target>
 			<Target title="Release">
@@ -28,6 +30,8 @@
 					<Add directory="headers/core" />
 					<Add directory="headers/utils" />
 					<Add directory="include" />
+					<Add directory="headers/managers" />
+					<Add directory="headers/ui" />
 				</Compiler>
 				<Linker>
 					<Add option="-s" />
@@ -44,8 +48,14 @@
 		<Unit filename="corps/core/DossierMedical.cpp" />
 		<Unit filename="corps/core/Patient.cpp" />
 		<Unit filename="corps/core/ProfessionnelSante.cpp" />
+		<Unit filename="corps/core/Statistiques.cpp" />
 		<Unit filename="corps/core/Utilisateur.cpp" />
 		<Unit filename="corps/main.cpp" />
+		<Unit filename="corps/managers/CsvManager.cpp" />
+		<Unit filename="corps/managers/Database.cpp" />
+		<Unit filename="corps/managers/DatabaseManager.cpp" />
+		<Unit filename="corps/managers/GestionnaireFichier.cpp" />
+		<Unit filename="corps/managers/Systeme.cpp" />
 		<Unit filename="corps/utils/Logger.cpp" />
 		<Unit filename="corps/utils/Outils.cpp" />
 		<Unit filename="headers/core/Administrateur.h" />
@@ -54,11 +64,20 @@
 		<Unit filename="headers/core/DossierMedical.h" />
 		<Unit filename="headers/core/Patient.h" />
 		<Unit filename="headers/core/ProfessionnelSante.h" />
+		<Unit filename="headers/core/Statistiques.h" />
 		<Unit filename="headers/core/Utilisateur.h" />
+		<Unit filename="headers/managers/CsvManager.h" />
+		<Unit filename="headers/managers/Database.h" />
+		<Unit filename="headers/managers/DatabaseManager.h" />
+		<Unit filename="headers/managers/GestionnaireFichier.h" />
+		<Unit filename="headers/managers/Systeme.h" />
 		<Unit filename="headers/utils/Logger.h" />
 		<Unit filename="headers/utils/Outils.h" />
-		<Unit filename="include/Database.h" />
-		<Unit filename="src/Database.cpp" />
+		<Unit filename="sqlite-amalgamation-3510000/sqlite3.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="sqlite-amalgamation-3510000/sqlite3.h" />
+		<Unit filename="sqlite-amalgamation-3510000/sqlite3ext.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

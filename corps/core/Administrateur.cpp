@@ -1,33 +1,21 @@
-#include <iostream>
 #include "Administrateur.h"
-#include <string>
-
-using namespace std;
-
-Administrateur::Administrateur()
-{
-    //ctor
-}
-
-Administrateur::Administrateur(string i, string n, string p, string l, string mdp)
-    : Utilisateur(i, n, p, l, mdp, Role::ADMINISTRATEUR)
-{
-    //ctor
-}
 
 
 Administrateur::Administrateur(const Administrateur& other)
+    : Utilisateur(other)
 {
-    //copy ctor
+}
+
+Administrateur::Administrateur(std::string n, std::string p, std::string l, std::string mdp)
+    : Utilisateur(n, p, l, mdp, ADMINISTRATEUR)
+{
 }
 
 Administrateur::~Administrateur()
 {
-    //dtor
 }
 
-string Administrateur::getTypeString()
+std::string Administrateur::getTypeString()
 {
-    return "Administrateur Système";
+    return "Administrateur";
 }
-

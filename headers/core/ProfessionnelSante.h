@@ -1,9 +1,7 @@
 #ifndef PROFESSIONNELSANTE_H
 #define PROFESSIONNELSANTE_H
-
-#include <Utilisateur.h>
+#include "Utilisateur.h"
 #include <string>
-
 
 class ProfessionnelSante : public Utilisateur
 {
@@ -11,9 +9,9 @@ class ProfessionnelSante : public Utilisateur
         // Constructeurs
         ProfessionnelSante();
         ProfessionnelSante(const ProfessionnelSante& other);
-        ProfessionnelSante(std::string i, std::string n, std::string p, std::string l, std::string mdp, std::string spec, std::string serv);
+        ProfessionnelSante(std::string n, std::string p, std::string l, std::string mdp, std::string spec, std::string serv);
 
-        // Destructeurs
+        // Destructeur
         ~ProfessionnelSante();
 
         // Accesseurs
@@ -24,12 +22,9 @@ class ProfessionnelSante : public Utilisateur
         // Mutateurs
         void set_specialite(std::string val);
         void set_service(std::string val);
-
     protected:
-
     private:
         std::string specialite;
         std::string service;
 };
-
 #endif // PROFESSIONNELSANTE_H

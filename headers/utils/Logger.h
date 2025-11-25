@@ -1,21 +1,39 @@
-#ifndef LOG_H
-#define LOG_H
+#ifndef LOGGER_H
+#define LOGGER_H
 
 #include <string>
-#include <iostream>
+#include <fstream>
+#include <chrono>
+#include <mutex>
 
-class LogAcces {
-    // Attributs
-    std::string user;
-    std::string action;
-    std::string date;
+enum class NiveauLog { INFO, AVERTISSEMENT, ERREUR, CRITIQUE, SECURITE };
+
+class Logger {
+private:
+    std::ofstream m_fichierLog;
+    std::string m_nomFichier;
+    bool m_actif;
+    std::mutex m_mutex;
+
+    void ecrire(const std::string& message);
+    std::string getHorodatage() const;
+    std::string niveauToString(NiveauLog niveau) const;
 
 public:
-    // Constructeurs
-    LogAcces(std::string u, std::string a);
+    explicit Logger(const std::string& nomFichier = "systeme_hospitalier.log");
+    ~Logger();
 
-    // Autres methodes
-    void afficher() const;
+    void activer(bool actif = true);
+    bool estActif() const { return m_actif; }
+
+    void log(NiveauLog niveau, const std::string& message,
+             const std::string& utilisateur = "", const std::string& cible = "");
+
+    void info(const std::string& msg, const std::string& user = "", const std::string& cible = "");
+    void avertissement(const std::string& msg, const std::string& user = "", const std::string& cible = "");
+    void erreur(const std::string& msg, const std::string& user = "", const std::string& cible = "");
+    void critique(const std::string& msg, const std::string& user = "", const std::string& cible = "");
+    void securite(const std::string& msg, const std::string& user, const std::string& cible);
 };
 
-#endif
+#endif // LOGGER_H
